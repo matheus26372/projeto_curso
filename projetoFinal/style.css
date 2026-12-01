@@ -1,3 +1,327 @@
-#legal {
-  background-color: aqua;
+/*
+  Reator do tempo
+  abismo #050a18  casco #101d3a  plasma #5ff2ff  íon #7a7cff  alerta #ff5d8f
+*/
+@import url("https://fonts.googleapis.com/css2?family=Oxanium:wght@300;500;700&display=swap");
+
+:root {
+  --plasma: #5ff2ff;
+  --ion: #7a7cff;
+  --texto-claro: #e6f6ff;
+  --reator: min(330px, 82vw, 44vh);
+  --corte: polygon(
+    18px 0,
+    100% 0,
+    100% calc(100% - 18px),
+    calc(100% - 18px) 100%,
+    0 100%,
+    0 18px
+  );
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  overflow-x: hidden;
+  background: #050a18;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 28px 16px 40px;
+  font-family: "Oxanium", "Segoe UI", sans-serif;
+  color: var(--texto-claro);
+}
+
+/* espaço profundo */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(1px 1px at 20% 30%, #ffffffaa, #0000 100%) 0 0 / 190px 170px,
+    radial-gradient(1px 1px at 70% 60%, #9fdcff88, #0000 100%) 0 0 / 130px 230px,
+    radial-gradient(1.5px 1.5px at 40% 80%, #ffffff66, #0000 100%) 0 0 / 310px
+      290px,
+    radial-gradient(ellipse 60% 45% at 50% 22%, #1b6f9c66, #0000 100%),
+    radial-gradient(ellipse 55% 50% at 8% 85%, #4a2fae55, #0000 100%),
+    radial-gradient(ellipse 45% 40% at 95% 60%, #123f8c66, #0000 100%),
+    #050a18;
+}
+
+/* piso refletivo ao longe */
+body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 38vh;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(90deg, #5ff2ff30 0 1px, #0000 1px 80px),
+    repeating-linear-gradient(0deg, #5ff2ff26 0 1px, #0000 1px 46px);
+  transform-origin: bottom;
+  transform: perspective(420px) rotateX(58deg);
+  -webkit-mask: linear-gradient(#0000, #000);
+  mask: linear-gradient(#0000, #000);
+}
+
+/* ---------- REATOR / CRONÔMETRO ---------- */
+body > h1:first-of-type {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  width: var(--reator);
+  height: var(--reator);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.06em;
+  border-radius: 50%;
+  font-size: calc(var(--reator) * 0.21);
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--plasma);
+  background:
+    /* reflexo do vidro */
+    radial-gradient(ellipse 62% 34% at 50% 15%, #ffffff30, #0000 72%),
+    radial-gradient(circle, #0a1630 0 52%, #12396a 61%, #071127 63% 100%);
+  box-shadow:
+    inset 0 0 0 1px #a8e9ff55,
+    inset 0 -18px 50px #5ff2ff26,
+    0 0 0 8px #0d1a35,
+    0 0 0 9px #7fd8ff55,
+    0 0 60px #2bbfff4d,
+    0 30px 60px #000b;
+}
+
+/* 60 marcas, uma por segundo */
+body > h1:first-of-type::after {
+  content: "";
+  position: absolute;
+  inset: 5%;
+  z-index: -1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from -0.5deg,
+    #9deeff 0 1deg,
+    #0000 1deg 6deg
+  );
+  -webkit-mask: radial-gradient(closest-side, #0000 88%, #000 89% 99%, #0000);
+  mask: radial-gradient(closest-side, #0000 88%, #000 89% 99%, #0000);
+  opacity: 0.55;
+}
+
+/* feixe que dá uma volta por minuto, durante os 3 minutos */
+body > h1:first-of-type::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: conic-gradient(
+    #0000 0 55%,
+    #7a7cff55 75%,
+    #5ff2ff 99.2%,
+    #fff 99.6% 100%
+  );
+  -webkit-mask: radial-gradient(closest-side, #0000 89%, #000 90% 99%, #0000);
+  mask: radial-gradient(closest-side, #0000 89%, #000 90% 99%, #0000);
+  animation: orbita 60s linear 3 forwards;
+}
+
+#minutos,
+#segundos {
+  min-width: 2.3ch;
+  text-align: center;
+  font-weight: 500;
+  color: #f2fdff;
+  text-shadow:
+    0 0 6px var(--plasma),
+    0 0 22px #19c8ff,
+    0 0 46px #2563ff;
+}
+
+/* ---------- PAINEL DO DESAFIO ---------- */
+#desafio {
+  width: min(560px, 100%);
+  padding: 18px 28px;
+  font-size: clamp(20px, 4.6vw, 28px);
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  clip-path: var(--corte);
+  background:
+    linear-gradient(105deg, #0000 30%, #ffffff14 45%, #0000 58%),
+    linear-gradient(180deg, #1d3866e6, #0c1936e6);
+  box-shadow:
+    inset 0 1px 0 #bdefff88,
+    inset 0 0 28px #5ff2ff24;
+}
+
+/* ---------- MENSAGENS ---------- */
+#cronometroFim,
+#MaioriaMensagens,
+#todasMensagens {
+  max-width: 560px;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+}
+
+#MaioriaMensagens,
+#todasMensagens {
+  width: min(560px, 100%);
+  padding: 11px 20px;
+  border-block: 1px solid #5ff2ff88;
+  background: linear-gradient(90deg, #0000, #1596c455 50%, #0000);
+}
+
+#MaioriaMensagens {
+  color: #ffd6e2;
+  border-color: #ff5d8f99;
+  background: linear-gradient(90deg, #0000, #c4155255 50%, #0000);
+}
+
+#cronometroFim {
+  margin-top: 14px;
+  font-size: clamp(30px, 8vw, 52px);
+  font-weight: 700;
+  color: #ff9ab8;
+  text-shadow:
+    0 0 10px #ff2e73,
+    0 0 34px #ff2e73;
+}
+
+#cronometroFim:empty,
+#MaioriaMensagens:empty,
+#todasMensagens:empty,
+#MaioriaMensagens:not(:empty) ~ #todasMensagens,
+body:not(:has(#enviar)) #todasMensagens {
+  display: none;
+}
+
+/* quando o tempo acaba, o reator entra em alerta */
+body:not(:has(#enviar)) > h1:first-of-type {
+  box-shadow:
+    inset 0 0 0 1px #ffb3c955,
+    inset 0 -18px 50px #ff2e7340,
+    0 0 0 8px #2a0f22,
+    0 0 0 9px #ff7aa377,
+    0 0 70px #ff2e7380,
+    0 30px 60px #000b;
+}
+
+body:not(:has(#enviar)) #minutos,
+body:not(:has(#enviar)) #segundos {
+  text-shadow:
+    0 0 6px #ff7aa3,
+    0 0 24px #ff2e73,
+    0 0 48px #b5124d;
+}
+
+/* ---------- CAMPO DE RESPOSTA ---------- */
+#texto {
+  flex: none;
+  width: min(360px, 100%);
+  height: 76px;
+  padding: 16px;
+  resize: none;
+  font:
+    500 32px / 44px "Oxanium",
+    "Segoe UI",
+    sans-serif;
+  text-align: center;
+  color: #fff;
+  caret-color: var(--plasma);
+  border: 0;
+  outline: none;
+  clip-path: var(--corte);
+  background: #081530e6;
+  box-shadow:
+    inset 0 0 0 1px #5ff2ff77,
+    inset 0 0 24px #5ff2ff1f;
+  transition:
+    box-shadow 0.25s,
+    background 0.25s;
+}
+
+#texto:focus {
+  background: #0c2148;
+  box-shadow:
+    inset 0 0 0 2px var(--plasma),
+    inset 0 0 34px #5ff2ff55;
+}
+
+/* ---------- BOTÃO ---------- */
+#enviar {
+  flex: none;
+  width: min(360px, 100%);
+  height: 62px;
+  font:
+    700 22px / 1 "Oxanium",
+    "Segoe UI",
+    sans-serif;
+  text-transform: capitalize;
+  color: #04122a;
+  cursor: pointer;
+  border: 0;
+  clip-path: var(--corte);
+  background:
+    linear-gradient(180deg, #ffffffb3, #ffffff00 45%),
+    linear-gradient(90deg, var(--plasma), #55b8ff 55%, var(--ion));
+  box-shadow: inset 0 -4px 10px #1a2a8a88;
+  transition:
+    filter 0.2s,
+    scale 0.1s;
+}
+
+#enviar:hover {
+  filter: brightness(1.15) drop-shadow(0 0 12px #5ff2ff);
+}
+
+#enviar:active {
+  scale: 0.97;
+}
+
+#enviar:focus-visible {
+  box-shadow: inset 0 0 0 3px #fff;
+}
+
+@keyframes orbita {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+body:not(:has(#enviar)) > h1:first-of-type::before {
+  filter: hue-rotate(150deg);
 }
