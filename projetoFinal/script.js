@@ -3,7 +3,14 @@ let horas = 0;
 let minutos = 0;
 let segundos = 0;
 
+let botao = document.getElementById("BotaoProximoNivel");
+botao.style.display = "none";
 let numeroEscolhido = 17;
+
+function BotaoProximoLevel() {
+  botao = document.getElementById("BotaoProximoNivel");
+  window.location.href = "./index2.html";
+}
 
 let cronometro = setInterval(() => {
   segundos++;
@@ -50,6 +57,7 @@ document.getElementById("enviar").addEventListener("click", () => {
   } else if (verifica == numeroEscolhido) {
     document.getElementById("MaioriaMensagens").innerHTML =
       "VOCE PASSOU DO PRIMEIRO DESAFIO PARABENS!";
+    botao.style.display = "block";
   } else {
     document.getElementById("MaioriaMensagens").innerHTML =
       "VOCE ERROU O NUMERO!";
